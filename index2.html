@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rasha Library | منصة تلخيصات جامعة الأقصى</title>
+    <style>
+        @import url('https://googleapis.com');
+        :root {
+            --bg-gradient: linear-gradient(135deg, #f3e7e9 0%, #e3eeff 100%);
+            --header-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --primary: #5a4fcf;
+            --accent: #00b894;
+            --gold: #feca57;
+            --text-dark: #2d3436;
+            --text-muted: #636e72;
+        }
+        body { font-family: 'Cairo', sans-serif; background: var(--bg-gradient); margin: 0; padding: 0; color: var(--text-dark); min-height: 100vh; }
+        header { background: var(--header-gradient); color: white; text-align: center; padding: 30px 15px 45px; border-bottom-left-radius: 30px; border-bottom-right-radius: 30px; box-shadow: 0 8px 20px rgba(102, 126, 234, 0.25); }
+        header h1 { margin: 0; font-size: 22px; font-weight: 800; }
+        header p { margin: 8px 0 15px; font-size: 13px; opacity: 0.95; }
+        .creator-badge { display: inline-block; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4); padding: 7px 16px; border-radius: 50px; font-size: 12px; font-weight: 700; color: #fff; }
+        .creator-badge span { color: var(--gold); }
+        .top-add-btn { display: inline-block; margin-top: 15px; background: #00b894; color: white; text-decoration: none; padding: 10px 22px; border-radius: 50px; font-size: 14px; font-weight: 800; box-shadow: 0 4px 12px rgba(0, 184, 148, 0.4); }
+        .container { max-width: 850px; margin: -25px auto 20px; padding: 0 15px; }
+        .step-box { background: #fff; border-radius: 20px; padding: 18px; margin-bottom: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.06); }
+        .step-title { color: var(--primary); font-size: 16px; font-weight: 800; margin: 0 0 15px; display: flex; align-items: center; gap: 8px; }
+        .step-number { background: var(--header-gradient); color: white; width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; }
+        .grid-buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; }
+        .btn-card { background: #f8f9ff; border: 2px solid #e0e6ff; color: var(--text-dark); padding: 12px 8px; border-radius: 12px; font-family: 'Cairo', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; text-align: center; }
+        .btn-card.active { background: var(--header-gradient); color: white; border-color: transparent; }
+        .major-btn.active { background: linear-gradient(135deg, #00b894 0%, #00cec9 100%); }
+        .course-item { background: #f9faff; border: 1px solid #edf2f7; border-right: 5px solid var(--accent); padding: 12px 14px; margin-bottom: 10px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+        .course-name { font-weight: 700; font-size: 14px; }
+        .open-btn { background: var(--primary); color: white; padding: 5px 10px; border-radius: 15px; font-size: 11px; font-weight: 700; }
+        .summary-card { background: #fff; border: 1.5px solid #e2e8f0; border-right: 5px solid var(--gold); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+        .summary-title { font-weight: 800; font-size: 15px; color: var(--primary); display: block; }
+        .summary-author { font-size: 11px; background: #eef2ff; color: var(--primary); padding: 2px 8px; border-radius: 10px; font-weight: 700; display: inline-block; margin: 5px 0; }
+        .summary-desc { font-size: 13px; color: var(--text-muted); margin: 5px 0 10px; }
+        .download-btn { display: inline-block; background: var(--primary); color: white; text-decoration: none; padding: 6px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; }
+        .add-box { background: #f0fdf4; padding: 16px; border-radius: 14px; border: 1.5px dashed #00b894; margin-top: 15px; text-align: center; }
+        .add-box h3 { margin: 0 0 8px; font-size: 15px; color: #065f46; }
+        .add-box p { margin: 0 0 12px; font-size: 13px; color: #047857; }
+        .form-link-btn { display: block; background: linear-gradient(135deg, #00b894 0%, #059669 100%); color: white; text-decoration: none; padding: 12px; border-radius: 10px; font-size: 14px; font-weight: 800; }
+        .empty-note { text-align: center; color: var(--primary); padding: 14px; background: #f0f3ff; border-radius: 10px; font-size: 13px; font-weight: 600; }
+        footer { background: white; text-align: center; padding: 18px 15px; margin-top: 30px; border-top-left-radius: 25px; border-top-right-radius: 25px; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📚 Rasha Library | تلخيصات جامعة الأقصى التشاركية</h1>
+        <p>اختر كليتك وتخصصك لتصفح التلخيصات أو مشاركة ملخصاتك لمساعدة زملائك</p>
+        <div class="creator-badge">إعداد وتصميم: <span>رشا محمد قاسم الأغا</span> | طالبة نظم معلومات 💻</div><br>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSe5tKULHoiLNm3DNWrIPcqCxwbTLpMDjqgE9Q4H3wZK3f9HuA/viewform?usp=publish-editor" target="_blank" class="top-add-btn">➕ أضف تلخيصك الآن (PDF أو صورة كاميرا)</a>
+    </header>
+    <div class="container">
+        <div class="step-box">
+            <h2 class="step-title"><span class="step-number">1</span> اختر الكلية الجامعية:</h2>
+            <div class="grid-buttons" id="colleges-list"></div>
+        </div>
+        <div class="step-box" id="majors-section" style="display: none;">
+            <h2 class="step-title" id="majors-title"><span class="step-number">2</span> اختر التخصص:</h2>
+            <div class="grid-buttons" id="majors-list"></div>
+        </div>
+        <div class="step-box" id="courses-section" style="display: none;">
+            <h2 class="step-title" id="courses-title"><span class="step-number">3</span> اختر المساق:</h2>
+            <div id="courses-list"></div>
+        </div>
+        <div class="step-box" id="summaries-section" style="display: none;">
+            <h2 class="step-title" id="summaries-title"><span class="step-number">4</span> التلخيصات المتوفرة:</h2>
+            <div id="summaries-list"></div>
+            <div class="add-box">
+                <h3>📷 هل لديك تلخيص لهذا المساق؟</h3>
+                <p>صوّر أوراق دفترك بالكاميرا أو ارفع ملف PDF ليتم نشره باسمك ومساعدة زملائك!</p>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSe5tKULHoiLNm3DNWrIPcqCxwbTLpMDjqgE9Q4H3wZK3f9HuA/viewform?usp=publish-editor" target="_blank" class="form-link-btn">🚀 اضغط هنا لرفع أو تصوير تلخيصك</a>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <strong style="color: var(--primary);">إعداد: رشا محمد قاسم الأغا – طالبة نظم معلومات</strong><br>
+        <span style="color: var(--text-muted);">جامعة الأقصى &copy; 2026 | معاً نساعد بعضنا للنجاح</span>
+    </footer>
+    <script>
+        const aqsaData = {
+            "كلية الإدارة والتمويل 💼": {
+                "نظم المعلومات الإدارية والتجارية": ["تصميم وإدارة مواقع الويب", "البرمجة المرئية (C#)", "نظم إدارة قواعد البيانات", "تحليل وتصميم النظم", "نظم المعلومات الإدارية", "التسويق الإلكتروني"],
+                "إدارة الأعمال": ["مبادئ الإدارة", "مبادئ التسويق", "الإدارة المالية", "إدارة الموارد البشرية"],
+                "محاسبة": ["مبادئ المحاسبة (1)", "مبادئ المحاسبة (2)", "المحاسبة المتوسطة"]
+            },
+            "كلية الحاسبات وتكنولوجيا المعلومات 💻": {
+                "علم الحاسوب": ["مقدمة في البرمجة", "تراكيب البيانات", "نظم التشغيل"],
+                "تكنولوجيا الشبكات والهاتف النقال": ["أساسيات الشبكات", "برمجة تطبيقات الموبايل"],
+                "تكنولوجيا المعلومات التطبيقية": ["مقدمة في تكنولوجيا المعلومات"],
+                "الوسائط المتعددة للويب والموبايل": ["تصميم الجرافيك والوسائط"]
+            },
+            "كلية الهندسة 🏗️": { "هندسة النظم الذكية والحاسوب": [], "هندسة العمارة الرقمية": [] },
+            "كلية العلوم التطبيقية 🔬": { "الكيمياء": [], "الفيزياء": [], "الأحياء": [], "الرياضيات": [] },
+            "كلية العلوم الطبية 🩺": { "التمريض": [], "العلوم الطبية المخبرية": [], "العلاج الوظيفي": [] },
+            "كلية الإعلام 🎙️": { "الإذاعة والتلفزيون": [], "العلاقات العامة": [], "الصحافة": [] },
+            "كلية التربية 📚": { "اللغة العربية وأساليب تدريسها": [], "اللغة الإنجليزية وأساليب تدريسها": [], "المرحلة الأساسية": [], "تعليم الرياضيات": [] },
+            "كلية الآداب والعلوم الإنسانية 🌍": { "اللغة العربية وآدابها": [], "اللغة الإنجليزية وآدابها": [], "التاريخ": [], "الجغرافيا": [] },
+            "كلية الفنون 🎨": { "التربية الفنية / الفنون الرقمية": [], "الديكور والتصميم الداخلي": [] },
+            "كلية التربية البدنية والرياضة ⚽": { "التربية الرياضية": [], "التدريب الرياضي": [] },
+            "كلية الحقوق ⚖️": { "القانون وتكنولوجيا المعلومات": [], "المحاماة الشرعية والتحكيم": [] }
+        };
+
+        const publishedSummaries = {
+            "تصميم وإدارة مواقع الويب": [
+                {
+                    author: "رشا محمد قاسم الأغا",
+                    title: "ملخص شامل لوسوم HTML وتنسيقات CSS",
+                    text: "شرح مبسط لأهم الوسوم الأساسية، الجداول، النماذج، وطرق ربط ملفات التنسيق بأسلوب عملي.",
+                    link: ""
+                }
+            ]
+        };
+
+        const collegesList = document.getElementById('colleges-list');
+        Object.keys(aqsaData).forEach(college => {
+            const btn = document.createElement('button');
+            btn.className = 'btn-card';
+            btn.innerText = college;
+            btn.onclick = () => {
+                document.querySelectorAll('#colleges-list .btn-card').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const majorsList = document.getElementById('majors-list');
+                majorsList.innerHTML = '';
+                document.getElementById('courses-section').style.display = 'none';
+                document.getElementById('summaries-section').style.display = 'none';
+                Object.keys(aqsaData[college]).forEach(major => {
+                    const mBtn = document.createElement('button');
+                    mBtn.className = 'btn-card major-btn';
+                    mBtn.innerText = major;
+                    mBtn.onclick = () => {
+                        document.querySelectorAll('#majors-list .btn-card').forEach(b => b.classList.remove('active'));
+                        mBtn.classList.add('active');
+                        const coursesList = document.getElementById('courses-list');
+                        coursesList.innerHTML = '';
+                        document.getElementById('summaries-section').style.display = 'none';
+                        const courses = aqsaData[college][major];
+                        if (courses.length === 0) {
+                            coursesList.innerHTML = '<div class="empty-note">✨ جاري إضافة مساقات هذا التخصص قريباً... يمكنك إضافة تلخيصك من الزر بالأسفل!</div>';
+                            document.getElementById('summaries-title').innerHTML = `<span class="step-number">4</span> أضف تلخيصاً لتخصص (${major}):`;
+                            document.getElementById('summaries-list').innerHTML = '';
+                            document.getElementById('summaries-section').style.display = 'block';
+                        } else {
+                            courses.forEach(c => {
+                                const div = document.createElement('div');
+                                div.className = 'course-item';
+                                div.innerHTML = `<span class="course-name">📘 ${c}</span><span class="open-btn">التلخيصات ⬅️</span>`;
+                                div.onclick = () => {
+                                    document.getElementById('summaries-title').innerHTML = `<span class="step-number">4</span> تلخيصات: (${c})`;
+                                    const list = document.getElementById('summaries-list');
+                                    list.innerHTML = '';
+                                    const items = publishedSummaries[c] || [];
+                                    if (items.length === 0) {
+                                        list.innerHTML = '<div class="empty-note">لا توجد تلخيصات منشورة لهذا المساق بعد. كن أول من يرفع تلخيصه ويساعد زملاءه! 🌟</div>';
+                                    } else {
+                                        items.forEach(item => {
+                                            const btnHtml = item.link ? `<a href="${item.link}" target="_blank" class="download-btn">📥 عرض / تحميل التلخيص</a>` : '';
+                                            list.innerHTML += `<div class="summary-card"><span class="summary-title">📄 ${item.title}</span><span class="summary-author">بواسطة: ${item.author}</span><p class="summary-desc">${item.text}</p>${btnHtml}</div>`;
+                                        });
+                                    }
+                                    document.getElementById('summaries-section').style.display = 'block';
+                                };
+                                coursesList.appendChild(div);
+                            });
+                        }
+                        document.getElementById('courses-section').style.display = 'block';
+                    };
+                    majorsList.appendChild(mBtn);
+                });
+                document.getElementById('majors-section').style.display = 'block';
+            };
+            collegesList.appendChild(btn);
+        });
+    </script>
+</body>
+</html>
