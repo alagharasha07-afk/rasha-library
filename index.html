@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rasha Library | منصة تلخيصات جامعة الأقصى</title>
+    <title>Rasha Library | منصة التلخيصات والامتحانات - جامعة الأقصى</title>
     <style>
         @import url('https://googleapis.com');
         :root {
@@ -16,136 +16,121 @@
             --text-dark: #2d3436;
             --text-muted: #636e72;
         }
-        body { font-family: 'Cairo', sans-serif; background: var(--bg-gradient); margin: 0; padding: 0; color: var(--text-dark); min-height: 100vh; }
-        header { background: var(--header-gradient); color: white; text-align: center; padding: 30px 15px 45px; border-bottom-left-radius: 30px; border-bottom-right-radius: 30px; box-shadow: 0 8px 20px rgba(102, 126, 234, 0.25); }
+        body { font-family: 'Cairo', sans-serif; background: var(--bg-gradient); margin: 0; padding: 0; color: var(--text-dark); min-height: 100vh; display: flex; flex-direction: column; }
+        header { background: var(--header-gradient); color: white; text-align: center; padding: 30px 15px 45px; border-bottom-left-radius: 30px; border-bottom-right-radius: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
         header h1 { margin: 0; font-size: 22px; font-weight: 800; }
         header p { margin: 8px 0 15px; font-size: 13px; opacity: 0.95; }
-        .creator-badge { display: inline-block; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4); padding: 7px 16px; border-radius: 50px; font-size: 12px; font-weight: 700; color: #fff; }
+        .creator-badge { display: inline-block; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4); padding: 6px 15px; border-radius: 20px; font-size: 12px; font-weight: 600; }
         .creator-badge span { color: var(--gold); }
-        .top-add-btn { display: inline-block; margin-top: 15px; background: #00b894; color: white; text-decoration: none; padding: 10px 22px; border-radius: 50px; font-size: 14px; font-weight: 800; box-shadow: 0 4px 12px rgba(0, 184, 148, 0.4); }
-        .container { max-width: 850px; margin: -25px auto 20px; padding: 0 15px; }
-        .vision-box { background: #ffffff; border-right: 5px solid var(--primary); border-radius: 18px; padding: 16px 18px; margin-bottom: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.05); }
+        .top-add-btn { display: inline-block; margin-top: 15px; background: var(--accent); color: white; text-decoration: none; padding: 10px 20px; border-radius: 25px; font-size: 13px; font-weight: 700; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
+        .container { max-width: 850px; margin: -25px auto 20px; padding: 0 15px; flex: 1; width: 100%; box-sizing: border-box; }
+        .vision-box { background: #ffffff; border-right: 5px solid var(--primary); border-radius: 18px; padding: 16px 18px; margin-bottom: 15px; box-shadow: 0 6px 18px rgba(0,0,0,0.06); }
         .vision-box h3 { margin: 0 0 6px; font-size: 15px; color: var(--primary); font-weight: 800; }
-        .vision-box p { margin: 0; font-size: 13px; color: var(--text-muted); line-height: 1.6; }
-        .step-box { background: #fff; border-radius: 20px; padding: 18px; margin-bottom: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.06); }
+        .vision-box p { margin: 0; font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+        .step-box { background: #fff; border-radius: 20px; padding: 18px; margin-bottom: 15px; box-shadow: 0 6px 18px rgba(0,0,0,0.06); }
         .step-title { color: var(--primary); font-size: 16px; font-weight: 800; margin: 0 0 15px; display: flex; align-items: center; gap: 8px; }
-        .step-number { background: var(--header-gradient); color: white; width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; }
+        .step-number { background: var(--header-gradient); color: white; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; }
         .grid-buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; }
-        .btn-card { background: #f8f9ff; border: 2px solid #e0e6ff; color: var(--text-dark); padding: 12px 8px; border-radius: 12px; font-family: 'Cairo', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; text-align: center; }
-        .btn-card.active { background: var(--header-gradient); color: white; border-color: transparent; 
-<a href="https://google.com" target="_blank" class="top-add-btn">
-
-        .course-item { background: #f9faff; border: 1px solid #edf2f7; border-right: 5px solid var(--accent); padding: 12px 14px; margin-bottom: 10px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+        .btn-card { background: #f8f9ff; border: 2px solid #e0e6ff; color: var(--text-dark); padding: 12px 8px; border-radius: 12px; font-family: 'Cairo', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; text-align: center; transition: 0.2s; }
+        .btn-card.active { background: var(--header-gradient); color: white; border-color: transparent; }
+        .course-item { background: #f9faff; border: 1px solid #edf2f7; border-right: 5px solid var(--accent); padding: 12px 15px; border-radius: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
         .course-name { font-weight: 700; font-size: 14px; }
-        .open-btn { background: var(--primary); color: white; padding: 5px 10px; border-radius: 15px; font-size: 11px; font-weight: 700; }
+        .open-btn { background: var(--primary); color: white; padding: 5px 10px; border-radius: 15px; font-size: 11px; }
         .tabs-container { display: flex; gap: 10px; margin-bottom: 15px; }
-        .tab-btn { flex: 1; padding: 10px; border: 2px solid #e2e8f0; background: #f8fafc; border-radius: 12px; font-family: 'Cairo', sans-serif; font-size: 13px; font-weight: 800; cursor: pointer; color: var(--text-dark); }
+        .tab-btn { flex: 1; padding: 10px; border: 2px solid #e2e8f0; background: #f8fafc; border-radius: 12px; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 13px; cursor: pointer; color: var(--text-muted); }
         .tab-btn.active-summary { background: var(--primary); color: white; border-color: var(--primary); }
         .tab-btn.active-exam { background: var(--exam-color); color: white; border-color: var(--exam-color); }
-        .summary-card { background: #fff; border: 1.5px solid #e2e8f0; border-right: 5px solid var(--gold); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+        .summary-card { background: #fff; border: 1.5px solid #e2e8f0; border-right: 5px solid var(--gold); border-radius: 14px; padding: 15px; margin-bottom: 12px; }
         .exam-card { border-right-color: var(--exam-color); }
         .summary-title { font-weight: 800; font-size: 15px; color: var(--primary); display: block; }
-        .summary-author { font-size: 11px; background: #eef2ff; color: var(--primary); padding: 2px 8px; border-radius: 10px; font-weight: 700; display: inline-block; margin: 5px 0; }
-        .summary-desc { font-size: 13px; color: var(--text-muted); margin: 5px 0 10px; }
-        .download-btn { display: inline-block; background: var(--primary); color: white; text-decoration: none; padding: 7px 16px; border-radius: 8px; font-size: 12px; font-weight: 700; }
+        .summary-author { font-size: 11px; background: #eef2ff; color: var(--primary); padding: 2px 8px; border-radius: 10px; display: inline-block; margin-top: 4px; }
+        .summary-desc { font-size: 13px; color: var(--text-muted); margin: 8px 0 12px; }
+        .download-btn { display: inline-block; background: var(--primary); color: white; text-decoration: none; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; }
         .add-box { background: #f0fdf4; padding: 16px; border-radius: 14px; border: 1.5px dashed #00b894; margin-top: 15px; text-align: center; }
         .add-box h3 { margin: 0 0 8px; font-size: 15px; color: #065f46; }
         .add-box p { margin: 0 0 12px; font-size: 13px; color: #047857; }
-        .form-link-btn { display: block; background: linear-gradient(135deg, #00b894 0%, #059669 100%); color: white; text-decoration: none; padding: 12px; border-radius: 10px; font-size: 14px; font-weight: 800; }
-        .empty-note { text-align: center; color: var(--primary); padding: 14px; background: #f0f3ff; border-radius: 10px; font-size: 13px; font-weight: 600; }
+        .form-link-btn { display: block; background: linear-gradient(135deg, #00b894 0%, #059669 100%); color: white; text-decoration: none; padding: 12px; border-radius: 10px; font-weight: 700; font-size: 14px; }
+        .empty-note { text-align: center; color: var(--primary); padding: 18px; background: #f0f3ff; border-radius: 12px; font-size: 13px; font-weight: 600; line-height: 1.6; }
         footer { background: white; text-align: center; padding: 18px 15px; margin-top: 30px; border-top-left-radius: 25px; border-top-right-radius: 25px; font-size: 12px; }
     </style>
 </head>
 <body>
     <header>
-        <h1>📚 Rasha Library | منصة جامعة الأقصى التشاركية</h1>
+        <h1>📚 Rasha Library التشاركية</h1>
         <p>تلخيصات دراسية ومنظومة امتحانات سابقة في مكان واحد</p>
-        <div class="creator-badge">إعداد وتصميم: <span>رشا محمد قاسم الأغا</span> | طالبة نظم معلومات إدارية 💻</div><br>
-        <a href="https://google.com" target="_blank" class="top-add-btn">➕ شارك بتلخيص أو امتحان سابق</a>
+        <div class="creator-badge">إعداد وتصميم: <span>رشا محمد قاسم الأغا</span> | طالبة نظم معلومات إدارية</div><br>
+        <a href="https://forms.gle/mD7V9YyPar4Ui1j98" target="_blank" class="top-add-btn">➕ شارك بتلخيص أو امتحان سابق</a>
     </header>
+
     <div class="container">
         <div class="vision-box">
             <h3>🎯 رؤية المنصة وهدفها</h3>
-            <p>منصة طلابية تشاركية تهدف إلى تسهيل الوصول للتلخيصات الدراسية ونماذج الامتحانات السابقة لطلبة <strong>جامعة الأقصى</strong> مجاناً، وتعزيز روح التعاون وتبادل المعرفة بين الطلبة لبناء مرجع أكاديمي منظم ومتاح للجميع في أي وقت.</p>
+            <p>منصة طلابية تشاركية تعتمد على مساهمات طلبة <strong>جامعة الأقصى</strong> في تصوير ورفع تلخيصاتهم الدراسية ونماذج الامتحانات السابقة مجاناً، لتكون مرجعاً أكاديمياً متجدداً يبنيه الطلاب بأنفسهم لمساعدة زملائهم.</p>
         </div>
+
         <div class="step-box">
-            <h2 class="step-title"><span class="step-number">1</span> اختر الكلية الجامعية:</h2>
+            <h2 class="step-title"><span class="step-number">1</span> اختر الكلية الجامعية</h2>
             <div class="grid-buttons" id="colleges-list"></div>
         </div>
+
         <div class="step-box" id="majors-section" style="display: none;">
-            <h2 class="step-title" id="majors-title"><span class="step-number">2</span> اختر التخصص:</h2>
+            <h2 class="step-title" id="majors-title"><span class="step-number">2</span> اختر التخصص</h2>
             <div class="grid-buttons" id="majors-list"></div>
         </div>
+
         <div class="step-box" id="courses-section" style="display: none;">
-            <h2 class="step-title" id="courses-title"><span class="step-number">3</span> اختر المساق:</h2>
+            <h2 class="step-title" id="courses-title"><span class="step-number">3</span> اختر المساق</h2>
             <div id="courses-list"></div>
         </div>
+
         <div class="step-box" id="summaries-section" style="display: none;">
-            <h2 class="step-title" id="summaries-title"><span class="step-number">4</span> محتوى المساق:</h2>
+            <h2 class="step-title" id="summaries-title"><span class="step-number">4</span> محتوى المساق</h2>
             <div class="tabs-container" id="content-tabs">
                 <button class="tab-btn active-summary" id="tab-summaries" onclick="switchTab('summaries')">📄 التلخيصات</button>
                 <button class="tab-btn" id="tab-exams" onclick="switchTab('exams')">📝 منظومة امتحانات سابقة</button>
             </div>
             <div id="summaries-list"></div>
             <div id="exams-list" style="display: none;"></div>
+            
             <div class="add-box">
-                <h3>📷 هل لديك تلخيص أو نموذج امتحان لهذا المساق؟</h3>
-                <p>صوّر الأوراق بالكاميرا أو ارفع ملف PDF ليتم نشره باسمك ومساعدة 
-                  <a href="https://google.com" target="_blank" class="form-link-btn">
-  
+                <h3>✨ هل لديك تلخيص أو نموذج امتحان لهذا المساق؟</h3>
+                <p>صوّر أوراقك بالكاميرا أو ارفع ملف PDF ليتم نشره باسمك ومساعدة زملائك</p>
+                <a hrehttps:"//forms.gle/mD7V9YyPar4Ui1j98" target="_blank" class="form-link-btn">📤 ارفع تلخيصك أو امتحانك الآن</a>
             </div>
         </div>
     </div>
+
     <footer>
-        <strong style="color: var(--primary);">إعداد: رشا محمد قاسم الأغا – طالبة نظم معلومات إدارية</strong><br>
-        <span style="color: var(--text-muted);">جامعة الأقصى &copy; 2026 | معاً نساعد بعضنا للنجاح</span>
+        <strong style="color: var(--primary);">إعداد: رشا محمد قاسم الأغا - طالبة نظم معلومات إدارية</strong><br>
+        <span style="color: var(--text-muted);">معاً نساعد بعضنا للنجاح | 2026 &copy; جامعة الأقصى</span>
     </footer>
+
     <script>
         const aqsaData = {
             "كلية الإدارة والتمويل 💼": {
-                "نظم المعلومات الإدارية والتجارية": ["تصميم وإدارة مواقع الويب", "البرمجة المرئية (C#)", "نظم إدارة قواعد البيانات", "تحليل وتصميم النظم", "نظم المعلومات الإدارية", "التسويق الإلكتروني"],
-                "إدارة الأعمال": ["مبادئ الإدارة", "مبادئ التسويق", "الإدارة المالية", "إدارة الموارد البشرية"],
-                "محاسبة": ["مبادئ المحاسبة (1)", "مبادئ المحاسبة (2)", "المحاسبة المتوسطة"]
+                "نظم المعلومات الإدارية والتجارية": ["البرمجة المرئية (C#)", "تصميم وإدارة مواقع الويب", "نظم المعلومات الإدارية", "التسويق الإلكتروني", "تحليل وتصميم النظم", "نظم إدارة قواعد البيانات"],
+                "إدارة الأعمال": ["مبادئ الإدارة", "الإدارة المالية", "مبادئ التسويق", "إدارة الموارد البشرية", "إدارة الإنتاج والعمليات"],
+                "المحاسبة": ["مبادئ المحاسبة (1)", "مبادئ المحاسبة (2)", "المحاسبة المتوسطة", "محاسبة التكاليف"]
             },
             "كلية الحاسبات وتكنولوجيا المعلومات 💻": {
-                "علم الحاسوب": ["مقدمة في البرمجة", "تراكيب البيانات", "نظم التشغيل"],
-                "تكنولوجيا الشبكات والهاتف النقال": ["أساسيات الشبكات", "برمجة تطبيقات الموبايل"],
-                "تكنولوجيا المعلومات التطبيقية": ["مقدمة في تكنولوجيا المعلومات"],
-                "الوسائط المتعددة للويب والموبايل": ["تصميم الجرافيك والوسائط"]
+                "علم الحاسوب": ["مقدمة في البرمجة", "تراكيب البيانات", "نظم التشغيل", "هندسة البرمجيات"],
+                "تكنولوجيا الشبكات والهاتف النقال": ["أساسيات الشبكات", "برمجة تطبيقات الموبايل", "أمن الشبكات"],
+                "تكنولوجيا المعلومات التطبيقية": ["مقدمة في تكنولوجيا المعلومات", "تصميم قواعد البيانات"],
+                "الوسائط المتعددة للويب والموبايل": ["تصميم الجرافيك والوسائط", "تطوير واجهات المستخدم"]
             },
             "كلية الهندسة 🏗️": { "هندسة النظم الذكية والحاسوب": [], "هندسة العمارة الرقمية": [] },
-            "كلية العلوم التطبيقية 🔬": { "الكيمياء": [], "الفيزياء": [], "الأحياء": [], "الرياضيات": [] },
+            "كلية العلوم التطبيقية 🔬": { "الرياضيات": [], "الأحياء": [], "الفيزياء": [], "الكيمياء": [] },
             "كلية العلوم الطبية 🩺": { "التمريض": [], "العلوم الطبية المخبرية": [], "العلاج الوظيفي": [] },
-            "كلية الإعلام 🎙️": { "الإذاعة والتلفزيون": [], "العلاقات العامة": [], "الصحافة": [] },
-            "كلية التربية 📚": { "اللغة العربية وأساليب تدريسها": [], "اللغة الإنجليزية وأساليب تدريسها": [], "المرحلة الأساسية": [], "تعليم الرياضيات": [] },
-            "كلية الآداب والعلوم الإنسانية 🌍": { "اللغة العربية وآدابها": [], "اللغة الإنجليزية وآدابها": [], "التاريخ": [], "الجغرافيا": [] },
+            "كلية الإعلام 🎙️": { "الصحافة": [], "العلاقات العامة": [], "الإذاعة والتلفزيون": [] },
+            "كلية التربية 🎓": { "تعليم الرياضيات": [], "المرحلة الأساسية": [], "اللغة الإنجليزية وأساليب تدريسها": [], "اللغة العربية وأساليب تدريسها": [] },
+            "كلية الآداب والعلوم الإنسانية 📚": { "الجغرافيا": [], "التاريخ": [], "اللغة الإنجليزية وآدابها": [], "اللغة العربية وآدابها": [] },
             "كلية الفنون 🎨": { "التربية الفنية / الفنون الرقمية": [], "الديكور والتصميم الداخلي": [] },
             "كلية التربية البدنية والرياضة ⚽": { "التربية الرياضية": [], "التدريب الرياضي": [] },
             "كلية الحقوق ⚖️": { "القانون وتكنولوجيا المعلومات": [], "المحاماة الشرعية والتحكيم": [] }
         };
 
-        const publishedSummaries = {
-            "تصميم وإدارة مواقع الويب": [
-                {
-                    author: "رشا محمد قاسم الأغا",
-                    title: "ملخص شامل لوسوم HTML وتنسيقات CSS",
-                    text: "شرح مبسط لأهم الوسوم الأساسية، الجداول، النماذج، وطرق ربط ملفات التنسيق بأسلوب عملي.",
-                    link: "link: "https://google.com"
-
-                }
-            ]
-        };
-
-        const publishedExams = {
-            "تصميم وإدارة مواقع الويب": [
-                {
-                    author: "رشا محمد قاسم الأغا",
-                    title: "نموذج امتحان نصفي + نهائي (تجميعي)",
-                    text: "نماذج أسئلة متنوعة في وسوم HTML وتنسيق الصفحات للتدريب قبل الامتحان.",
-                    link: ""
-                }
-            ]
-        };
+        const publishedSummaries = {};
+        const publishedExams = {};
 
         function switchTab(type) {
             const sumList = document.getElementById('summaries-list');
@@ -178,6 +163,7 @@
                 majorsList.innerHTML = '';
                 document.getElementById('courses-section').style.display = 'none';
                 document.getElementById('summaries-section').style.display = 'none';
+
                 Object.keys(aqsaData[college]).forEach(major => {
                     const mBtn = document.createElement('button');
                     mBtn.className = 'btn-card major-btn';
@@ -189,9 +175,10 @@
                         coursesList.innerHTML = '';
                         document.getElementById('summaries-section').style.display = 'none';
                         const courses = aqsaData[college][major];
+
                         if (courses.length === 0) {
-                            coursesList.innerHTML = '<div class="empty-note">✨ جاري إضافة مساقات هذا التخصص قريباً... يمكنك إضافة تلخيص أو امتحان من الزر بالأسفل!</div>';
-                            document.getElementById('summaries-title').innerHTML = `<span class="step-number">4</span> أضف محتوى لتخصص (${major}):`;
+                            coursesList.innerHTML = `<div class="empty-note">📌 مساقات هذا التخصص قيد الإضافة حالياً.. يمكنك مشاركة تلخيصاتك أو امتحاناتك فوراً عبر الزر بالأسفل!</div>`;
+                            document.getElementById('summaries-title').innerHTML = `<span class="step-number">4</span> مشاركة محتوى التخصص`;
                             document.getElementById('content-tabs').style.display = 'none';
                             document.getElementById('summaries-list').innerHTML = '';
                             document.getElementById('exams-list').innerHTML = '';
@@ -200,9 +187,9 @@
                             courses.forEach(c => {
                                 const div = document.createElement('div');
                                 div.className = 'course-item';
-                                div.innerHTML = `<span class="course-name">📘 ${c}</span><span class="open-btn">المحتوى ⬅️</span>`;
+                                div.innerHTML = `<span class="course-name">📘 ${c}</span><span class="open-btn">فتح المحتوى</span>`;
                                 div.onclick = () => {
-                                    document.getElementById('summaries-title').innerHTML = `<span class="step-number">4</span> مساق: (${c})`;
+                                    document.getElementById('summaries-title').innerHTML = `<span class="step-number">4</span> مساق: ${c}`;
                                     document.getElementById('content-tabs').style.display = 'flex';
                                     switchTab('summaries');
 
@@ -210,11 +197,11 @@
                                     list.innerHTML = '';
                                     const items = publishedSummaries[c] || [];
                                     if (items.length === 0) {
-                                        list.innerHTML = '<div class="empty-note">لا توجد تلخيصات منشورة لهذا المساق بعد. كن أول من يرفع تلخيصه! 🌟</div>';
+                                        list.innerHTML = `<div class="empty-note">📄 لم يقم الطلاب برفع تلخيصات لهذا المساق بعد..<br>كن أول من يصور تلخيصه ويرفعه باسمه لمساعدة زملائه!</div>`;
                                     } else {
                                         items.forEach(item => {
-                                            const btnHtml = item.link ? `<a href="${item.link}" target="_blank" class="download-btn">📥 عرض / تحميل التلخيص (PDF)</a>` : '';
-                                            list.innerHTML += `<div class="summary-card"><span class="summary-title">📄 ${item.title}</span><span class="summary-author">بواسطة: ${item.author}</span><p class="summary-desc">${item.text}</p>${btnHtml}</div>`;
+                                            const btnHtml = item.link ? `<a href="${item.link}" target="_blank" class="download-btn">📥 عرض / تحميل</a>` : '';
+                                            list.innerHTML += `<div class="summary-card"><span class="summary-title">📑 ${item.title}</span><span class="summary-author">✍️ مشاركة: ${item.author}</span><p class="summary-desc">${item.text}</p>${btnHtml}</div>`;
                                         });
                                     }
 
@@ -222,11 +209,11 @@
                                     exList.innerHTML = '';
                                     const exItems = publishedExams[c] || [];
                                     if (exItems.length === 0) {
-                                        exList.innerHTML = '<div class="empty-note">لا توجد نماذج امتحانات سابقة لهذا المساق بعد. شاركنا بنموذج لمساعدة زملائك! 📝</div>';
+                                        exList.innerHTML = `<div class="empty-note">📝 لم يتم رفع نماذج امتحانات سابقة لهذا المساق بعد..<br>شارك بنموذج امتحان نصفي أو نهائي لمساعدة دفعتك!</div>`;
                                     } else {
                                         exItems.forEach(item => {
                                             const btnHtml = item.link ? `<a href="${item.link}" target="_blank" class="download-btn" style="background: var(--exam-color);">📥 عرض / تحميل الامتحان</a>` : '';
-                                            exList.innerHTML += `<div class="summary-card exam-card"><span class="summary-title">📝 ${item.title}</span><span class="summary-author">بواسطة: ${item.author}</span><p class="summary-desc">${item.text}</p>${btnHtml}</div>`;
+                                            exList.innerHTML += `<div class="summary-card exam-card"><span class="summary-title" style="color: var(--exam-color);">📝 ${item.title}</span><span class="summary-author">✍️ مشاركة: ${item.author}</span><p class="summary-desc">${item.text}</p>${btnHtml}</div>`;
                                         });
                                     }
 
